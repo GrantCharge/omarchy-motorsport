@@ -1,0 +1,17 @@
+Omarchy Motorsport
+Copyright (c) 2026 Grant Charge (MIT)
+
+This plug-in includes code from other MIT projects:
+
+- OmarchyTV 2.20 - (c) 2026 Marco Porro (piermark/omarchytv), MIT:
+  Model.js is a port of webos/app/racing.js (racing calendars by Grant Charge,
+  OmarchyTV #123). calendar.json is launcher/app/src/main/assets/racing_2026.json.
+  tests/fixtures/ are the OmarchyTV racing test fixtures.
+- Omarchy - (c) David Heinemeier Hansson, MIT: BarWidget.qml and Panel.qml follow
+  the structure of the built-in clock and weather plug-ins (shell/plugins/panels/).
+
+This is an unofficial fan project. It is not affiliated with, or endorsed by,
+Formula 1, the FIA, Dorna Sports (MotoGP), NASCAR, Formula E or the FIA WEC.
+F1, FORMULA 1, MotoGP, Moto2, Moto3, NASCAR, Formula E and WEC are trademarks of
+their owners. The plug-in shows text labels only and ships no logos.
+"Omarchy" is the Omarchy project's branding.
