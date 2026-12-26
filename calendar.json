@@ -1,6 +1,6 @@
 {
  "year": 2027,
- "generated": "2026-12-26T11:41:47Z",
+ "generated": "2026-12-26T11:47:52Z",
  "sources": {
   "f1": "https://www.formula1.com/en/racing/2027",
   "motogp": "https://www.motogp.com/en/calendar (api.motogp.pulselive.com); weekends without a session timetable yet are dates only",
@@ -12,6 +12,41 @@
   "indycar": "https://en.wikipedia.org/wiki/2027_IndyCar_Series (provisional race start times)"
  },
  "f1": [
+  {
+   "slug": "pre-season-testing",
+   "name": "Pre-Season Testing",
+   "official": "FORMULA 1 ARAMCO PRE-SEASON TESTING 2027",
+   "sessions": [
+    {
+     "code": "T1",
+     "name": "Day 1",
+     "start": "2027-02-24T00:00:00Z",
+     "end": "2027-02-25T00:00:00Z",
+     "dateOnly": true
+    },
+    {
+     "code": "T2",
+     "name": "Day 2",
+     "start": "2027-02-25T00:00:00Z",
+     "end": "2027-02-26T00:00:00Z",
+     "dateOnly": true
+    },
+    {
+     "code": "T3",
+     "name": "Day 3",
+     "start": "2027-02-26T00:00:00Z",
+     "end": "2027-02-27T00:00:00Z",
+     "dateOnly": true
+    },
+    {
+     "code": "T4",
+     "name": "Day 4",
+     "start": "2027-02-27T00:00:00Z",
+     "end": "2027-02-28T00:00:00Z",
+     "dateOnly": true
+    }
+   ]
+  },
   {
    "slug": "bahrain",
    "name": "Bahrain GP",

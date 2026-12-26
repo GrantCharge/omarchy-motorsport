@@ -25,6 +25,13 @@ function dayOnly(slug, name, ymd, sname) {
 function timed(slug, name, isoStart, sname) {
   return { slug: slug, name: name, sessions: [{ code: "RACE", name: sname || "Race", start: isoStart, end: null }] };
 }
+// F1 pre-season testing: four days in Sakhir. The F1 page says "TBC" for the times, so dates only.
+var testing = [{ slug: "pre-season-testing", name: "Pre-Season Testing", official: "FORMULA 1 ARAMCO PRE-SEASON TESTING 2027",
+  sessions: ["2027-02-24", "2027-02-25", "2027-02-26", "2027-02-27"].map(function (ymd, i) {
+    var s = dayOnly("", "", ymd, "Day " + (i + 1)).sessions[0];
+    s.code = "T" + (i + 1);
+    return s;
+  }) }];
 // MotoGP: full sessions where the API has them, else the Sunday as a date.
 var full = M.parseMotoGp(mgp), bySlug = {};
 full.forEach(function (m) { bySlug[m.slug] = m; });
@@ -89,7 +96,7 @@ var out = {
     supercars: "https://en.wikipedia.org/wiki/2027_Supercars_Championship (provisional, dates only, last day of each event)",
     indycar: "https://en.wikipedia.org/wiki/2027_IndyCar_Series (provisional race start times)"
   },
-  f1: base.f1, motogp: motogp, nascar: nascar(nas.series_1), nascar2: nascar(nas.series_2),
+  f1: testing.concat(base.f1.filter(function (m) { return m.slug !== "pre-season-testing"; })), motogp: motogp, nascar: nascar(nas.series_1), nascar2: nascar(nas.series_2),
   wec: wec, imsa: imsa, supercars: supercars, indycar: indycar
 };
 fs.writeFileSync(process.argv[5], JSON.stringify(out, null, 1) + "\n");

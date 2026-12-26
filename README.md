@@ -88,6 +88,8 @@ IMSA, Supercars and IndyCar have no live feed. They come only from `calendar.jso
 IMSA, Supercars, WEC, NASCAR and most MotoGP rounds show the race day, with no countdown, until the series publishes session times.
 The live NASCAR and MotoGP feeds add times when they have them.
 
+F1 includes pre-season testing: four days in Sakhir, Bahrain, from 24 to 27 February 2027. F1 says the times are TBC, so each day shows as a date with no countdown.
+
 NASCAR covers the two series Shane van Gisbergen races in 2027: Cup (Trackhouse #88) and select O'Reilly starts (JR Motorsports #9). The Truck series was removed.
 
 `tools/build-calendar.js` rebuilds `calendar.json`. See the comments at the top of that file.

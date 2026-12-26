@@ -406,7 +406,9 @@ var Motorsport = (function () {
     var a = [], i;
     for (i = 0; i < sessions.length; i++) {
       var s = sessions[i];
-      a.push({ code: s.code, name: s.name, start: iso(s.start), end: s.end > 0 ? iso(s.end) : null });
+      var o = { code: s.code, name: s.name, start: iso(s.start), end: s.end > 0 ? iso(s.end) : null };
+      if (s.dateOnly) o.dateOnly = true; // keep date-only sessions date-only after a refresh
+      a.push(o);
     }
     return a;
   }

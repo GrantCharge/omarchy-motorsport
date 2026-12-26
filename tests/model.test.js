@@ -175,6 +175,37 @@ test("the F1 page is asked for the year of the next meeting", async () => {
   assert.deepStrictEqual(urls, ["https://www.formula1.com/en/racing/2027/las-vegas"]);
 });
 
+test("F1 pre-season testing comes first, as four days with no countdown", async () => {
+  const a = asset();
+  assert.strictEqual(a.f1.length, 25, "24 Grands Prix and the test");
+  assert.strictEqual(a.f1[0].slug, "pre-season-testing");
+  assert.deepStrictEqual(a.f1[0].sessions.map((s) => s.name), ["Day 1", "Day 2", "Day 3", "Day 4"]);
+  const now = M.utc("2027-02-20T12:00:00Z");
+  const f1 = { f1: M.parse(a.f1) };
+  const row = M.rows(f1, ["f1"], now, 1, false)[0];
+  assert.ok(row.dateOnly);
+  assert.strictEqual(M.rowCountdown(row, now), "");
+  const urls = [];
+  await M.refreshIfStale({
+    now, series: ["f1"], asset: a, read: () => null, write: () => {},
+    get: (url) => { urls.push(url); return Promise.resolve(""); },
+  });
+  assert.deepStrictEqual(urls, ["https://www.formula1.com/en/racing/2027/pre-season-testing"]);
+});
+
+test("an F1 refresh keeps the test days date-only", async () => {
+  const page = '{"sessionType":"Race","description":"Race","startTime":"2027-03-14T18:00:00","endTime":"2027-03-14T20:00:00","gmtOffset":"+03:00"}';
+  let saved = null;
+  await M.refreshIfStale({
+    now: M.utc("2027-03-01T00:00:00Z"), series: ["f1"], asset: asset(), read: () => null,
+    write: (k, v) => { saved = v; }, get: () => Promise.resolve(page),
+  });
+  assert.ok(saved, "the Bahrain page was read");
+  assert.strictEqual(saved[0].slug, "pre-season-testing");
+  assert.ok(saved[0].sessions.every((s) => s.dateOnly));
+  assert.strictEqual(saved[1].sessions[0].start, "2027-03-14T15:00:00Z");
+});
+
 test("the manifest matches the code", () => {
   const man = JSON.parse(fs.readFileSync(path.join(__dirname, "../manifest.json"), "utf8"));
   assert.strictEqual(man.schemaVersion, 1);
