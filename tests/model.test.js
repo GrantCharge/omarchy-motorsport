@@ -37,8 +37,8 @@ test("F1 and MotoGP are on by default; each series can be switched", () => {
   assert.deepStrictEqual(M.enabledSeries(null), ["f1", "motogp"]);
   assert.deepStrictEqual(M.enabledSeries({ f1: false, wec: true }), ["motogp", "wec"]);
   assert.deepStrictEqual(M.enabledSeries({ f1: false, motogp: false }), []);
-  assert.strictEqual(M.enabledSeries({ nascar: true, fe: true, wec: true, imsa: true, supercars: true, indycar: true }).length, 8);
-  assert.ok(M.enabledSeries({ moto2: true, moto3: true, nascar2: true, truck: true }).every((id) => ["f1", "motogp"].includes(id)), "support series are gone");
+  assert.strictEqual(M.enabledSeries({ nascar: true, wec: true, imsa: true, supercars: true, indycar: true }).length, 7);
+  assert.ok(M.enabledSeries({ moto2: true, moto3: true, nascar2: true, truck: true, fe: true }).every((id) => ["f1", "motogp"].includes(id)), "support series and Formula E are gone");
 });
 
 test("countdown is at minute resolution", () => {
@@ -120,16 +120,15 @@ test("NASCAR feed keeps practice, qualifying and the race", () => {
   }
 });
 
-test("Formula E page gives days without times, and no countdown", () => {
-  const a = M.parseFePage(fixture("fe.html"));
-  assert.ok(a.length >= 15);
-  const fe = { fe: M.parse(a) };
-  const before = fe.fe[0].sessions[0].start - 24 * H;
-  const row = M.rows(fe, ["fe"], before, 1, false)[0];
+test("a date-only race shows the day, and no countdown", () => {
+  const data = { nascar: M.parse([{ slug: "1", name: "Daytona", sessions: [
+    { code: "RACE", name: "Race", start: "2027-02-14T00:00:00Z", end: "2027-02-15T00:00:00Z", dateOnly: true }
+  ] }]) };
+  const before = data.nascar[0].sessions[0].start - 24 * H;
+  const row = M.rows(data, ["nascar"], before, 1, false)[0];
   assert.ok(row.dateOnly);
   assert.strictEqual(M.rowCountdown(row, before), "");
-  assert.strictEqual(M.barText(fe, ["fe"], before, {}), "Formula E Jeddah E-Prix");
-  assert.strictEqual(M.whenLocal(row.start, false, true), "fri 18 dec");
+  assert.strictEqual(M.whenLocal(row.start, false, true), "sun 14 feb");
 });
 
 test("WEC page gives the rounds", () => {

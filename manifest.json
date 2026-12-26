@@ -6,7 +6,7 @@
   "author": "Grant Charge",
   "license": "MIT",
   "homepage": "https://github.com/GrantCharge/omarchy-motorsport",
-  "description": "Next race session and countdown for F1, MotoGP, NASCAR, Formula E, WEC, IMSA, Supercars and IndyCar.",
+  "description": "Next race session and countdown for F1, MotoGP, NASCAR, WEC, IMSA, Supercars and IndyCar.",
   "kinds": [
     "bar-widget"
   ],
@@ -23,7 +23,6 @@
       "f1": true,
       "motogp": true,
       "nascar": false,
-      "fe": false,
       "wec": false,
       "imsa": false,
       "supercars": false,
@@ -37,7 +36,6 @@
       { "key": "f1", "type": "boolean", "label": "F1", "defaultValue": true },
       { "key": "motogp", "type": "boolean", "label": "MotoGP", "defaultValue": true },
       { "key": "nascar", "type": "boolean", "label": "NASCAR Cup", "defaultValue": false },
-      { "key": "fe", "type": "boolean", "label": "Formula E", "defaultValue": false },
       { "key": "wec", "type": "boolean", "label": "WEC", "defaultValue": false },
       { "key": "imsa", "type": "boolean", "label": "IMSA", "defaultValue": false },
       { "key": "supercars", "type": "boolean", "label": "Supercars", "defaultValue": false },
