@@ -7,7 +7,7 @@ A click opens a panel with the sessions to come, in your local time.
 F1 Las Vegas 4d 09h
 ```
 
-Series: F1, MotoGP, Moto2, Moto3, NASCAR Cup, NASCAR O'Reilly, NASCAR Trucks, Formula E, WEC.
+Series: F1, MotoGP, NASCAR Cup, WEC, IMSA, Supercars, IndyCar. Flagship classes only: no support series.
 F1 and MotoGP are on by default.
 
 Unofficial. Not affiliated with any race series. See [NOTICE](NOTICE).
@@ -42,7 +42,7 @@ Set these in the widget settings, or inline on the widget entry in `~/.config/om
 | Key | Type | Default | Meaning |
 |---|---|---|---|
 | `f1`, `motogp` | boolean | `true` | Show this series |
-| `moto2`, `moto3`, `nascar`, `nascar2`, `truck`, `fe`, `wec` | boolean | `false` | Show this series |
+| `nascar`, `wec`, `imsa`, `supercars`, `indycar` | boolean | `false` | Show this series |
 | `showCountdown` | boolean | `true` | Countdown in the bar |
 | `showSeriesLabel` | boolean | `true` | Series name in the bar |
 | `panelRows` | integer 3–12 | `6` | Sessions listed in the panel |
@@ -63,14 +63,13 @@ There is no installer, no build step, no service and no account.
 
 ## Network and privacy
 
-The plug-in makes read-only requests with `curl` to these five hosts, and to no other host:
+The plug-in makes read-only requests with `curl` to these four hosts, and to no other host:
 
 | Host | Series |
 |---|---|
-| `api.motogp.pulselive.com` | MotoGP, Moto2, Moto3 |
-| `cf.nascar.com` | NASCAR Cup, O'Reilly, Trucks |
+| `api.motogp.pulselive.com` | MotoGP |
+| `cf.nascar.com` | NASCAR Cup |
 | `www.formula1.com` | F1 |
-| `www.fiaformulae.com` | Formula E |
 | `www.fiawec.com` | WEC |
 
 - It contacts a host only if you turned on a series from that host.
@@ -80,9 +79,19 @@ The plug-in makes read-only requests with `curl` to these five hosts, and to no 
 
 ## Offline
 
-`calendar.json` is a bundled F1 and MotoGP calendar for the 2026 season.
+`calendar.json` is the bundled calendar for the 2027 season. It has F1, MotoGP, NASCAR Cup, WEC, IMSA, Supercars and IndyCar.
 The widget uses it when a source does not answer. The panel footer then says `offline, bundled calendar`.
-The other series need the network once.
+
+IMSA, Supercars and IndyCar have no live feed. They come only from `calendar.json`.
+IMSA, Supercars, WEC, NASCAR and most MotoGP rounds show the race day, with no countdown, until the series publishes session times.
+The live NASCAR and MotoGP feeds add times when they have them.
+
+F1 includes pre-season testing: four days in Sakhir, Bahrain, from 24 to 27 February 2027. F1 says the times are TBC, so each day shows as a date with no countdown.
+
+NASCAR shows only races with Shane van Gisbergen. He races every Cup round in 2027 (Trackhouse #88), so the widget shows the full Cup Series.
+He also makes select O'Reilly starts for JR Motorsports (#9). JR Motorsports has not published which races yet, so the O'Reilly Series is not in the widget. Moto2, Moto3, the O'Reilly Series and the Truck Series were removed.
+
+`tools/build-calendar.js` rebuilds `calendar.json`. See the comments at the top of that file.
 
 ## Files it writes
 
@@ -125,9 +134,8 @@ omarchy-shell shell summon io.github.grantcharge.motorsport '{}'
 
 ## Known limits
 
-- F1, Formula E and WEC have no public feed. The plug-in reads their web pages. A site redesign can break a parser. The widget then keeps the last good data.
-- Formula E publishes days, not times, so it shows no countdown.
-- The F1 race list comes from the bundled calendar. Each new season needs a new `calendar.json`.
+- F1 and WEC have no public feed. The plug-in reads their web pages. A site redesign can break a parser. The widget then keeps the last good data.
+- The F1, IMSA, Supercars and IndyCar race lists come from the bundled calendar. Each new season needs a new `calendar.json`.
 - With more than one monitor, each bar loads its own copy of the calendars.
 
 ## Credits

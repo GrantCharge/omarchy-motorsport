@@ -37,7 +37,8 @@ test("F1 and MotoGP are on by default; each series can be switched", () => {
   assert.deepStrictEqual(M.enabledSeries(null), ["f1", "motogp"]);
   assert.deepStrictEqual(M.enabledSeries({ f1: false, wec: true }), ["motogp", "wec"]);
   assert.deepStrictEqual(M.enabledSeries({ f1: false, motogp: false }), []);
-  assert.strictEqual(M.enabledSeries({ moto2: true, moto3: true, nascar: true, nascar2: true, truck: true, fe: true, wec: true }).length, 9);
+  assert.strictEqual(M.enabledSeries({ nascar: true, wec: true, imsa: true, supercars: true, indycar: true }).length, 7);
+  assert.ok(M.enabledSeries({ moto2: true, moto3: true, nascar2: true, truck: true, fe: true }).every((id) => ["f1", "motogp"].includes(id)), "support series and Formula E are gone");
 });
 
 test("countdown is at minute resolution", () => {
@@ -112,23 +113,22 @@ test("MotoGP feed gives each class its own weekend", () => {
 
 test("NASCAR feed keeps practice, qualifying and the race", () => {
   const d = JSON.parse(fixture("nascar.json"));
-  for (const k of ["series_1", "series_2", "series_3"]) {
+  for (const k of ["series_1", "series_2"]) {
     const a = M.parseNascar(d[k]);
     assert.strictEqual(a.length, 2, k);
     for (const meet of a) for (const s of meet.sessions) assert.ok(/^(P\d|QUALI|RACE)$/.test(s.code));
   }
 });
 
-test("Formula E page gives days without times, and no countdown", () => {
-  const a = M.parseFePage(fixture("fe.html"));
-  assert.ok(a.length >= 15);
-  const fe = { fe: M.parse(a) };
-  const before = fe.fe[0].sessions[0].start - 24 * H;
-  const row = M.rows(fe, ["fe"], before, 1, false)[0];
+test("a date-only race shows the day, and no countdown", () => {
+  const data = { nascar: M.parse([{ slug: "1", name: "Daytona", sessions: [
+    { code: "RACE", name: "Race", start: "2027-02-14T00:00:00Z", end: "2027-02-15T00:00:00Z", dateOnly: true }
+  ] }]) };
+  const before = data.nascar[0].sessions[0].start - 24 * H;
+  const row = M.rows(data, ["nascar"], before, 1, false)[0];
   assert.ok(row.dateOnly);
   assert.strictEqual(M.rowCountdown(row, before), "");
-  assert.strictEqual(M.barText(fe, ["fe"], before, {}), "Formula E Jeddah E-Prix");
-  assert.strictEqual(M.whenLocal(row.start, false, true), "fri 18 dec");
+  assert.strictEqual(M.whenLocal(row.start, false, true), "sun 14 feb");
 });
 
 test("WEC page gives the rounds", () => {
@@ -142,7 +142,7 @@ test("a refresh fetches only stale, chosen series, once per URL", async () => {
   const cache = {};
   const now = M.utc("2026-11-16T00:00:00Z");
   const io = {
-    now, series: ["motogp", "moto2", "moto3"], asset: asset(),
+    now, series: ["motogp"], asset: asset(),
     read: (id) => cache[id] || null,
     write: (id, meetings) => { cache[id] = { saved: now, meetings }; },
     get: (url) => { urls.push(url); return Promise.resolve(""); },
@@ -168,11 +168,42 @@ test("a refresh fetches only stale, chosen series, once per URL", async () => {
 test("the F1 page is asked for the year of the next meeting", async () => {
   const urls = [];
   await M.refreshIfStale({
-    now: M.utc("2026-11-16T00:00:00Z"), series: ["f1"], asset: asset(),
+    now: M.utc("2027-11-15T00:00:00Z"), series: ["f1"], asset: asset(),
     read: () => null, write: () => {},
     get: (url) => { urls.push(url); return Promise.resolve(""); },
   });
-  assert.deepStrictEqual(urls, ["https://www.formula1.com/en/racing/2026/las-vegas"]);
+  assert.deepStrictEqual(urls, ["https://www.formula1.com/en/racing/2027/las-vegas"]);
+});
+
+test("F1 pre-season testing comes first, as four days with no countdown", async () => {
+  const a = asset();
+  assert.strictEqual(a.f1.length, 25, "24 Grands Prix and the test");
+  assert.strictEqual(a.f1[0].slug, "pre-season-testing");
+  assert.deepStrictEqual(a.f1[0].sessions.map((s) => s.name), ["Day 1", "Day 2", "Day 3", "Day 4"]);
+  const now = M.utc("2027-02-20T12:00:00Z");
+  const f1 = { f1: M.parse(a.f1) };
+  const row = M.rows(f1, ["f1"], now, 1, false)[0];
+  assert.ok(row.dateOnly);
+  assert.strictEqual(M.rowCountdown(row, now), "");
+  const urls = [];
+  await M.refreshIfStale({
+    now, series: ["f1"], asset: a, read: () => null, write: () => {},
+    get: (url) => { urls.push(url); return Promise.resolve(""); },
+  });
+  assert.deepStrictEqual(urls, ["https://www.formula1.com/en/racing/2027/pre-season-testing"]);
+});
+
+test("an F1 refresh keeps the test days date-only", async () => {
+  const page = '{"sessionType":"Race","description":"Race","startTime":"2027-03-14T18:00:00","endTime":"2027-03-14T20:00:00","gmtOffset":"+03:00"}';
+  let saved = null;
+  await M.refreshIfStale({
+    now: M.utc("2027-03-01T00:00:00Z"), series: ["f1"], asset: asset(), read: () => null,
+    write: (k, v) => { saved = v; }, get: () => Promise.resolve(page),
+  });
+  assert.ok(saved, "the Bahrain page was read");
+  assert.strictEqual(saved[0].slug, "pre-season-testing");
+  assert.ok(saved[0].sessions.every((s) => s.dateOnly));
+  assert.strictEqual(saved[1].sessions[0].start, "2027-03-14T15:00:00Z");
 });
 
 test("the manifest matches the code", () => {

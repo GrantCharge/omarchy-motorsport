@@ -11,17 +11,16 @@
 var Motorsport = (function () {
   "use strict";
 
-  var YEAR = 2026;
+  var YEAR = 2027;
   var F1 = "f1", MOTOGP = "motogp";
   var SERIES = [
-    [F1, "F1"], [MOTOGP, "MotoGP"], ["moto2", "Moto2"], ["moto3", "Moto3"],
-    ["nascar", "NASCAR Cup"], ["nascar2", "NASCAR O'Reilly"], ["truck", "NASCAR Trucks"],
-    ["fe", "Formula E"], ["wec", "WEC"]
+    [F1, "F1"], [MOTOGP, "MotoGP"],
+    ["nascar", "NASCAR Cup"],
+    ["wec", "WEC"], ["imsa", "IMSA"], ["supercars", "Supercars"], ["indycar", "IndyCar"]
   ];
   var MAX_AGE_MS = 6 * 3600 * 1000, WEEKEND_AGE_MS = 3600 * 1000, DEFAULT_LENGTH_MS = 2 * 3600 * 1000;
   var MGP_API = "https://api.motogp.pulselive.com/motogp/v1/events?seasonYear=";
   var NASCAR_API = "https://cf.nascar.com/cacher/";
-  var FE_PAGE = "https://www.fiaformulae.com/en/calendar";
   var WEC_PAGE = "https://www.fiawec.com/en/";
   var F1_BASE = "https://www.formula1.com/en/racing/";
   var DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
@@ -324,27 +323,6 @@ var Motorsport = (function () {
     return out;
   }
 
-  function parseFePage(html) {
-    var re = /<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g, out = [], m;
-    while ((m = re.exec(html))) {
-      var o;
-      try { o = JSON.parse(m[1].trim()); } catch (e) { continue; }
-      var items = o && o.itemListElement, i;
-      for (i = 0; items && i < items.length; i++) {
-        var it = items[i], ev = it && it.item;
-        if (!ev || ev["@type"] !== "SportsEvent") continue;
-        if (String(ev.eventStatus || "").indexOf("Cancelled") >= 0) continue;
-        var dayMs = utc(String(ev.startDate || "") + "T00:00:00Z");
-        if (dayMs < 0) continue;
-        var name = String(ev.name || "").replace(/^R\d+\s+/, "").trim();
-        out.push({ slug: String(ev.name || ""), name: name, sessions: [
-          { code: "RACE", name: "E-Prix", start: iso(dayMs), end: iso(dayMs + 86400000), dateOnly: true }
-        ] });
-      }
-    }
-    return out;
-  }
-
   function wecName(slug) {
     var s = String(slug || "").replace(/-\d{4}$/, "").replace(/^(totalenergies|rolex|bapco-energies|qatar-airways)-/, "");
     var b = [], words = s.split("-"), i;
@@ -406,7 +384,9 @@ var Motorsport = (function () {
     var a = [], i;
     for (i = 0; i < sessions.length; i++) {
       var s = sessions[i];
-      a.push({ code: s.code, name: s.name, start: iso(s.start), end: s.end > 0 ? iso(s.end) : null });
+      var o = { code: s.code, name: s.name, start: iso(s.start), end: s.end > 0 ? iso(s.end) : null };
+      if (s.dateOnly) o.dateOnly = true; // keep date-only sessions date-only after a refresh
+      a.push(o);
     }
     return a;
   }
@@ -473,7 +453,7 @@ var Motorsport = (function () {
     }
     if (!need) return Promise.resolve();
     fetching = true;
-    // One download per URL in a refresh: MotoGP, Moto2 and Moto3 share one feed, as do the NASCAR series.
+    // One download per URL in a refresh.
     var memo = {}, rawGet = io.get;
     io = {
       now: io.now, series: io.series, asset: io.asset, read: io.read, write: io.write, onDone: io.onDone,
@@ -483,11 +463,11 @@ var Motorsport = (function () {
       }
     };
     var jobs = [];
-    if (due[MOTOGP] || due.moto2 || due.moto3) jobs.push(quietly(refreshMotoGp(io, now)));
-    if (due.nascar || due.nascar2 || due.truck) jobs.push(quietly(refreshNascar(io, now)));
-    if (due.fe) jobs.push(quietly(refreshFe(io)));
+    if (due[MOTOGP]) jobs.push(quietly(refreshMotoGp(io, now)));
+    if (due.nascar) jobs.push(quietly(refreshNascar(io, now)));
     if (due.wec) jobs.push(quietly(refreshWec(io)));
     if (due[F1]) jobs.push(quietly(refreshF1(io, now)));
+    // IMSA, Supercars and IndyCar have no live feed: they use only the bundled calendar.
     return Promise.all(jobs).then(function () {
       fetching = false;
       if (io.onDone) io.onDone();
@@ -498,7 +478,7 @@ var Motorsport = (function () {
   }
 
   function refreshMotoGp(io, now) {
-    var cls = [[MOTOGP, "MGP"], ["moto2", "MT2"], ["moto3", "MT3"]], chain = Promise.resolve(), i;
+    var cls = [[MOTOGP, "MGP"]], chain = Promise.resolve(), i;
     function step(k) {
       return latest(io.get, MGP_API, "", function (body) {
         try { return parseMotoGp(JSON.parse(body), k[1]); } catch (e) { return null; }
@@ -511,7 +491,7 @@ var Motorsport = (function () {
   }
 
   function refreshNascar(io, now) {
-    var ser = [["nascar", "series_1"], ["nascar2", "series_2"], ["truck", "series_3"]], chain = Promise.resolve(), i;
+    var ser = [["nascar", "series_1"]], chain = Promise.resolve(), i;
     function step(k) {
       return latest(io.get, NASCAR_API, "/race_list_basic.json", function (body) {
         try { return parseNascar(JSON.parse(body)[k[1]]); } catch (e) { return null; }
@@ -521,13 +501,6 @@ var Motorsport = (function () {
     }
     for (i = 0; i < ser.length; i++) (function (k) { chain = chain.then(function () { return step(k); }); })(ser[i]);
     return chain;
-  }
-
-  function refreshFe(io) {
-    return io.get(FE_PAGE).then(function (page) {
-      var m = page ? parseFePage(page) : null;
-      if (m && m.length) io.write("fe", m);
-    });
   }
 
   function refreshWec(io) {
@@ -651,7 +624,7 @@ var Motorsport = (function () {
     race: race, current: current, shortName: shortName, pulseRows: pulseRows, soonest: soonest,
     clock: clock, clockShort: clockShort, nextStart: nextStart, zone: zone, zoneLabel: zoneLabel, when: when, day: day,
     meetingsFrom: meetingsFrom, getText: getText, mgpCode: mgpCode, mgpName: mgpName, parseMotoGp: parseMotoGp,
-    parseNascar: parseNascar, parseFePage: parseFePage, parseWecPage: parseWecPage, wecName: wecName,
+    parseNascar: parseNascar, parseWecPage: parseWecPage, wecName: wecName,
     parseF1Page: parseF1Page, f1Code: f1Code, refreshIfStale: refreshIfStale,
     enabledSeries: enabledSeries, countdown: countdown, allMeetings: allMeetings, rows: rows,
     whenLocal: whenLocal, rowCountdown: rowCountdown, barText: barText, barLines: barLines
