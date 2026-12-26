@@ -14,8 +14,8 @@ var Motorsport = (function () {
   var YEAR = 2027;
   var F1 = "f1", MOTOGP = "motogp";
   var SERIES = [
-    [F1, "F1"], [MOTOGP, "MotoGP"], ["moto2", "Moto2"], ["moto3", "Moto3"],
-    ["nascar", "NASCAR Cup"], ["nascar2", "NASCAR O'Reilly"],
+    [F1, "F1"], [MOTOGP, "MotoGP"],
+    ["nascar", "NASCAR Cup"],
     ["fe", "Formula E"], ["wec", "WEC"], ["imsa", "IMSA"], ["supercars", "Supercars"], ["indycar", "IndyCar"]
   ];
   var MAX_AGE_MS = 6 * 3600 * 1000, WEEKEND_AGE_MS = 3600 * 1000, DEFAULT_LENGTH_MS = 2 * 3600 * 1000;
@@ -475,7 +475,7 @@ var Motorsport = (function () {
     }
     if (!need) return Promise.resolve();
     fetching = true;
-    // One download per URL in a refresh: MotoGP, Moto2 and Moto3 share one feed, as do the NASCAR series.
+    // One download per URL in a refresh.
     var memo = {}, rawGet = io.get;
     io = {
       now: io.now, series: io.series, asset: io.asset, read: io.read, write: io.write, onDone: io.onDone,
@@ -485,8 +485,8 @@ var Motorsport = (function () {
       }
     };
     var jobs = [];
-    if (due[MOTOGP] || due.moto2 || due.moto3) jobs.push(quietly(refreshMotoGp(io, now)));
-    if (due.nascar || due.nascar2) jobs.push(quietly(refreshNascar(io, now)));
+    if (due[MOTOGP]) jobs.push(quietly(refreshMotoGp(io, now)));
+    if (due.nascar) jobs.push(quietly(refreshNascar(io, now)));
     if (due.fe) jobs.push(quietly(refreshFe(io)));
     if (due.wec) jobs.push(quietly(refreshWec(io)));
     if (due[F1]) jobs.push(quietly(refreshF1(io, now)));
@@ -501,7 +501,7 @@ var Motorsport = (function () {
   }
 
   function refreshMotoGp(io, now) {
-    var cls = [[MOTOGP, "MGP"], ["moto2", "MT2"], ["moto3", "MT3"]], chain = Promise.resolve(), i;
+    var cls = [[MOTOGP, "MGP"]], chain = Promise.resolve(), i;
     function step(k) {
       return latest(io.get, MGP_API, "", function (body) {
         try { return parseMotoGp(JSON.parse(body), k[1]); } catch (e) { return null; }
@@ -514,7 +514,7 @@ var Motorsport = (function () {
   }
 
   function refreshNascar(io, now) {
-    var ser = [["nascar", "series_1"], ["nascar2", "series_2"]], chain = Promise.resolve(), i;
+    var ser = [["nascar", "series_1"]], chain = Promise.resolve(), i;
     function step(k) {
       return latest(io.get, NASCAR_API, "/race_list_basic.json", function (body) {
         try { return parseNascar(JSON.parse(body)[k[1]]); } catch (e) { return null; }

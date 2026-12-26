@@ -22,10 +22,7 @@
     "defaults": {
       "f1": true,
       "motogp": true,
-      "moto2": false,
-      "moto3": false,
       "nascar": false,
-      "nascar2": false,
       "fe": false,
       "wec": false,
       "imsa": false,
@@ -39,10 +36,7 @@
     "schema": [
       { "key": "f1", "type": "boolean", "label": "F1", "defaultValue": true },
       { "key": "motogp", "type": "boolean", "label": "MotoGP", "defaultValue": true },
-      { "key": "moto2", "type": "boolean", "label": "Moto2", "defaultValue": false },
-      { "key": "moto3", "type": "boolean", "label": "Moto3", "defaultValue": false },
       { "key": "nascar", "type": "boolean", "label": "NASCAR Cup", "defaultValue": false },
-      { "key": "nascar2", "type": "boolean", "label": "NASCAR O'Reilly", "defaultValue": false },
       { "key": "fe", "type": "boolean", "label": "Formula E", "defaultValue": false },
       { "key": "wec", "type": "boolean", "label": "WEC", "defaultValue": false },
       { "key": "imsa", "type": "boolean", "label": "IMSA", "defaultValue": false },

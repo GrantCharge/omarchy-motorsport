@@ -37,7 +37,8 @@ test("F1 and MotoGP are on by default; each series can be switched", () => {
   assert.deepStrictEqual(M.enabledSeries(null), ["f1", "motogp"]);
   assert.deepStrictEqual(M.enabledSeries({ f1: false, wec: true }), ["motogp", "wec"]);
   assert.deepStrictEqual(M.enabledSeries({ f1: false, motogp: false }), []);
-  assert.strictEqual(M.enabledSeries({ moto2: true, moto3: true, nascar: true, nascar2: true, fe: true, wec: true, imsa: true, supercars: true, indycar: true }).length, 11);
+  assert.strictEqual(M.enabledSeries({ nascar: true, fe: true, wec: true, imsa: true, supercars: true, indycar: true }).length, 8);
+  assert.ok(M.enabledSeries({ moto2: true, moto3: true, nascar2: true, truck: true }).every((id) => ["f1", "motogp"].includes(id)), "support series are gone");
 });
 
 test("countdown is at minute resolution", () => {
@@ -142,7 +143,7 @@ test("a refresh fetches only stale, chosen series, once per URL", async () => {
   const cache = {};
   const now = M.utc("2026-11-16T00:00:00Z");
   const io = {
-    now, series: ["motogp", "moto2", "moto3"], asset: asset(),
+    now, series: ["motogp"], asset: asset(),
     read: (id) => cache[id] || null,
     write: (id, meetings) => { cache[id] = { saved: now, meetings }; },
     get: (url) => { urls.push(url); return Promise.resolve(""); },

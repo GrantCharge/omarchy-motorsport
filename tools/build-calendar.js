@@ -38,7 +38,7 @@ full.forEach(function (m) { bySlug[m.slug] = m; });
 var motogp = mgp.filter(function (e) { return e.kind === "GP" && !e.test; }).map(function (e) {
   return bySlug[e.id] || dayOnly(e.id, M.mgpName(e.name), e.date_end.slice(0, 10), "Grand Prix");
 });
-// NASCAR: Cup and O'Reilly only (the series Shane van Gisbergen races in).
+// NASCAR: Cup only. Shane van Gisbergen races every Cup round. His 2027 O'Reilly starts are not announced yet.
 function nascar(list) {
   var timedOnes = {}, out = [];
   M.parseNascar(list).forEach(function (m) { timedOnes[m.slug] = m; });
@@ -90,13 +90,12 @@ var out = {
     f1: "https://www.formula1.com/en/racing/2027",
     motogp: "https://www.motogp.com/en/calendar (api.motogp.pulselive.com); weekends without a session timetable yet are dates only",
     nascar: "https://cf.nascar.com/cacher/2027/race_list_basic.json (series_1, Cup)",
-    nascar2: "https://cf.nascar.com/cacher/2027/race_list_basic.json (series_2, O'Reilly)",
     wec: "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598 (provisional, dates only)",
     imsa: "https://www.imsa.com/2027/schedule (provisional, dates only)",
     supercars: "https://en.wikipedia.org/wiki/2027_Supercars_Championship (provisional, dates only, last day of each event)",
     indycar: "https://en.wikipedia.org/wiki/2027_IndyCar_Series (provisional race start times)"
   },
-  f1: testing.concat(base.f1.filter(function (m) { return m.slug !== "pre-season-testing"; })), motogp: motogp, nascar: nascar(nas.series_1), nascar2: nascar(nas.series_2),
+  f1: testing.concat(base.f1.filter(function (m) { return m.slug !== "pre-season-testing"; })), motogp: motogp, nascar: nascar(nas.series_1),
   wec: wec, imsa: imsa, supercars: supercars, indycar: indycar
 };
 fs.writeFileSync(process.argv[5], JSON.stringify(out, null, 1) + "\n");
