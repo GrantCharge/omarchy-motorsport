@@ -37,7 +37,7 @@ test("F1 and MotoGP are on by default; each series can be switched", () => {
   assert.deepStrictEqual(M.enabledSeries(null), ["f1", "motogp"]);
   assert.deepStrictEqual(M.enabledSeries({ f1: false, wec: true }), ["motogp", "wec"]);
   assert.deepStrictEqual(M.enabledSeries({ f1: false, motogp: false }), []);
-  assert.strictEqual(M.enabledSeries({ moto2: true, moto3: true, nascar: true, nascar2: true, truck: true, fe: true, wec: true }).length, 9);
+  assert.strictEqual(M.enabledSeries({ moto2: true, moto3: true, nascar: true, nascar2: true, fe: true, wec: true, imsa: true, supercars: true, indycar: true }).length, 11);
 });
 
 test("countdown is at minute resolution", () => {
@@ -112,7 +112,7 @@ test("MotoGP feed gives each class its own weekend", () => {
 
 test("NASCAR feed keeps practice, qualifying and the race", () => {
   const d = JSON.parse(fixture("nascar.json"));
-  for (const k of ["series_1", "series_2", "series_3"]) {
+  for (const k of ["series_1", "series_2"]) {
     const a = M.parseNascar(d[k]);
     assert.strictEqual(a.length, 2, k);
     for (const meet of a) for (const s of meet.sessions) assert.ok(/^(P\d|QUALI|RACE)$/.test(s.code));
@@ -168,11 +168,11 @@ test("a refresh fetches only stale, chosen series, once per URL", async () => {
 test("the F1 page is asked for the year of the next meeting", async () => {
   const urls = [];
   await M.refreshIfStale({
-    now: M.utc("2026-11-16T00:00:00Z"), series: ["f1"], asset: asset(),
+    now: M.utc("2027-11-15T00:00:00Z"), series: ["f1"], asset: asset(),
     read: () => null, write: () => {},
     get: (url) => { urls.push(url); return Promise.resolve(""); },
   });
-  assert.deepStrictEqual(urls, ["https://www.formula1.com/en/racing/2026/las-vegas"]);
+  assert.deepStrictEqual(urls, ["https://www.formula1.com/en/racing/2027/las-vegas"]);
 });
 
 test("the manifest matches the code", () => {

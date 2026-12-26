@@ -11,12 +11,12 @@
 var Motorsport = (function () {
   "use strict";
 
-  var YEAR = 2026;
+  var YEAR = 2027;
   var F1 = "f1", MOTOGP = "motogp";
   var SERIES = [
     [F1, "F1"], [MOTOGP, "MotoGP"], ["moto2", "Moto2"], ["moto3", "Moto3"],
-    ["nascar", "NASCAR Cup"], ["nascar2", "NASCAR O'Reilly"], ["truck", "NASCAR Trucks"],
-    ["fe", "Formula E"], ["wec", "WEC"]
+    ["nascar", "NASCAR Cup"], ["nascar2", "NASCAR O'Reilly"],
+    ["fe", "Formula E"], ["wec", "WEC"], ["imsa", "IMSA"], ["supercars", "Supercars"], ["indycar", "IndyCar"]
   ];
   var MAX_AGE_MS = 6 * 3600 * 1000, WEEKEND_AGE_MS = 3600 * 1000, DEFAULT_LENGTH_MS = 2 * 3600 * 1000;
   var MGP_API = "https://api.motogp.pulselive.com/motogp/v1/events?seasonYear=";
@@ -484,10 +484,11 @@ var Motorsport = (function () {
     };
     var jobs = [];
     if (due[MOTOGP] || due.moto2 || due.moto3) jobs.push(quietly(refreshMotoGp(io, now)));
-    if (due.nascar || due.nascar2 || due.truck) jobs.push(quietly(refreshNascar(io, now)));
+    if (due.nascar || due.nascar2) jobs.push(quietly(refreshNascar(io, now)));
     if (due.fe) jobs.push(quietly(refreshFe(io)));
     if (due.wec) jobs.push(quietly(refreshWec(io)));
     if (due[F1]) jobs.push(quietly(refreshF1(io, now)));
+    // IMSA, Supercars and IndyCar have no live feed: they use only the bundled calendar.
     return Promise.all(jobs).then(function () {
       fetching = false;
       if (io.onDone) io.onDone();
@@ -511,7 +512,7 @@ var Motorsport = (function () {
   }
 
   function refreshNascar(io, now) {
-    var ser = [["nascar", "series_1"], ["nascar2", "series_2"], ["truck", "series_3"]], chain = Promise.resolve(), i;
+    var ser = [["nascar", "series_1"], ["nascar2", "series_2"]], chain = Promise.resolve(), i;
     function step(k) {
       return latest(io.get, NASCAR_API, "/race_list_basic.json", function (body) {
         try { return parseNascar(JSON.parse(body)[k[1]]); } catch (e) { return null; }
