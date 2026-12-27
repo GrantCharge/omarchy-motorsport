@@ -1,0 +1,769 @@
+{
+ "2026-12-27T00:00:00Z": {
+  "{}": {
+   "text": "IMSA Rolex 24 at Daytona",
+   "lines": [
+    "IMS"
+   ]
+  },
+  "{\"raceOnly\":true}": {
+   "text": "IMSA Rolex 24 at Daytona",
+   "lines": [
+    "IMS"
+   ]
+  },
+  "{\"showCountdown\":false,\"showSeriesLabel\":false}": {
+   "text": "Rolex 24 at Daytona",
+   "lines": [
+    "IMS"
+   ]
+  },
+  "rows": [
+   [
+    "imsa",
+    "RACE",
+    "Rolex 24 at Daytona",
+    "Rolex 24 at Daytona",
+    1801267200000,
+    1801353600000,
+    false,
+    true,
+    ""
+   ],
+   [
+    "nascar",
+    "RACE",
+    "Daytona International Speedway",
+    "Wheatley Vodka Clash",
+    1802476800000,
+    1802563200000,
+    false,
+    true,
+    ""
+   ],
+   [
+    "nascar",
+    "RACE",
+    "Daytona International Speedway",
+    "Duel 1 at DAYTONA",
+    1802908800000,
+    1802995200000,
+    false,
+    true,
+    ""
+   ],
+   [
+    "nascar",
+    "RACE",
+    "Daytona International Speedway",
+    "Duel 2 at DAYTONA",
+    1802908800000,
+    1802995200000,
+    false,
+    true,
+    ""
+   ],
+   [
+    "nascar",
+    "RACE",
+    "Daytona International Speedway",
+    "DAYTONA 500",
+    1803168000000,
+    1803254400000,
+    false,
+    true,
+    ""
+   ],
+   [
+    "f1",
+    "T1",
+    "Pre-Season Testing",
+    "Day 1",
+    1803427200000,
+    1803513600000,
+    false,
+    true,
+    ""
+   ]
+  ],
+  "raceRows": [
+   [
+    "imsa",
+    "RACE",
+    "Rolex 24 at Daytona",
+    1801267200000
+   ],
+   [
+    "nascar",
+    "RACE",
+    "Daytona International Speedway",
+    1802476800000
+   ],
+   [
+    "nascar",
+    "RACE",
+    "Daytona International Speedway",
+    1802908800000
+   ],
+   [
+    "nascar",
+    "RACE",
+    "Daytona International Speedway",
+    1802908800000
+   ],
+   [
+    "nascar",
+    "RACE",
+    "Daytona International Speedway",
+    1803168000000
+   ],
+   [
+    "f1",
+    "T4",
+    "Pre-Season Testing",
+    1803686400000
+   ]
+  ],
+  "count": 243
+ },
+ "2027-02-25T10:30:00Z": {
+  "{}": {
+   "text": "F1 Pre-Season Testing",
+   "lines": [
+    "F1"
+   ]
+  },
+  "{\"raceOnly\":true}": {
+   "text": "F1 Pre-Season Testing",
+   "lines": [
+    "F1"
+   ]
+  },
+  "{\"showCountdown\":false,\"showSeriesLabel\":false}": {
+   "text": "Pre-Season Testing",
+   "lines": [
+    "F1"
+   ]
+  },
+  "rows": [
+   [
+    "f1",
+    "T2",
+    "Pre-Season Testing",
+    "Day 2",
+    1803513600000,
+    1803600000000,
+    false,
+    true,
+    ""
+   ],
+   [
+    "f1",
+    "T3",
+    "Pre-Season Testing",
+    "Day 3",
+    1803600000000,
+    1803686400000,
+    false,
+    true,
+    ""
+   ],
+   [
+    "f1",
+    "T4",
+    "Pre-Season Testing",
+    "Day 4",
+    1803686400000,
+    1803772800000,
+    false,
+    true,
+    ""
+   ],
+   [
+    "nascar",
+    "RACE",
+    "Atlanta Motor Speedway",
+    "NASCAR Cup Series Race at Atlanta",
+    1803772800000,
+    1803859200000,
+    false,
+    true,
+    ""
+   ],
+   [
+    "supercars",
+    "RACE",
+    "Sydney",
+    "Race",
+    1803772800000,
+    1803859200000,
+    false,
+    true,
+    ""
+   ],
+   [
+    "motogp",
+    "FP1",
+    "Thailand",
+    "Free Practice 1",
+    1804222800000,
+    1804225500000,
+    false,
+    false,
+    "7d 18h"
+   ]
+  ],
+  "raceRows": [
+   [
+    "f1",
+    "T4",
+    "Pre-Season Testing",
+    1803686400000
+   ],
+   [
+    "nascar",
+    "RACE",
+    "Atlanta Motor Speedway",
+    1803772800000
+   ],
+   [
+    "supercars",
+    "RACE",
+    "Sydney",
+    1803772800000
+   ],
+   [
+    "nascar",
+    "RACE",
+    "Circuit of The Americas",
+    1804377600000
+   ],
+   [
+    "motogp",
+    "RACE",
+    "Thailand",
+    1804406400000
+   ],
+   [
+    "indycar",
+    "RACE",
+    "St. Petersburg",
+    1804438800000
+   ]
+  ],
+  "count": 237
+ },
+ "2027-03-07T05:00:00Z": {
+  "{}": {
+   "text": "NASCAR Cup Circuit of The Americas",
+   "lines": [
+    "NAS"
+   ]
+  },
+  "{\"raceOnly\":true}": {
+   "text": "NASCAR Cup Circuit of The Americas",
+   "lines": [
+    "NAS"
+   ]
+  },
+  "{\"showCountdown\":false,\"showSeriesLabel\":false}": {
+   "text": "Circuit of The Americas",
+   "lines": [
+    "NAS"
+   ]
+  },
+  "rows": [
+   [
+    "nascar",
+    "RACE",
+    "Circuit of The Americas",
+    "NASCAR Cup Series Race at COTA",
+    1804377600000,
+    1804464000000,
+    false,
+    true,
+    ""
+   ],
+   [
+    "motogp",
+    "RACE",
+    "Thailand",
+    "Grand Prix",
+    1804406400000,
+    1804413600000,
+    false,
+    false,
+    "3h 00m"
+   ],
+   [
+    "indycar",
+    "RACE",
+    "St. Petersburg",
+    "Race",
+    1804438800000,
+    1804446000000,
+    false,
+    false,
+    "12h 00m"
+   ],
+   [
+    "f1",
+    "FP1",
+    "Bahrain",
+    "Practice 1",
+    1804851000000,
+    1804854600000,
+    false,
+    false,
+    "5d 06h"
+   ],
+   [
+    "f1",
+    "SQ",
+    "Bahrain",
+    "Sprint Qualifying",
+    1804865400000,
+    1804868040000,
+    false,
+    false,
+    "5d 10h"
+   ],
+   [
+    "f1",
+    "SPR",
+    "Bahrain",
+    "Sprint",
+    1804939200000,
+    1804942800000,
+    false,
+    false,
+    "6d 07h"
+   ]
+  ],
+  "raceRows": [
+   [
+    "nascar",
+    "RACE",
+    "Circuit of The Americas",
+    1804377600000
+   ],
+   [
+    "motogp",
+    "RACE",
+    "Thailand",
+    1804406400000
+   ],
+   [
+    "indycar",
+    "RACE",
+    "St. Petersburg",
+    1804438800000
+   ],
+   [
+    "motogp",
+    "RACE",
+    "Qatar",
+    1804982400000
+   ],
+   [
+    "nascar",
+    "RACE",
+    "Phoenix Raceway",
+    1804982400000
+   ],
+   [
+    "supercars",
+    "RACE",
+    "Tasmania",
+    1804982400000
+   ]
+  ],
+  "count": 227
+ },
+ "2027-05-24T16:00:00Z": {
+  "{}": {
+   "text": "MotoGP Italy",
+   "lines": [
+    "Mot"
+   ]
+  },
+  "{\"raceOnly\":true}": {
+   "text": "MotoGP Italy",
+   "lines": [
+    "Mot"
+   ]
+  },
+  "{\"showCountdown\":false,\"showSeriesLabel\":false}": {
+   "text": "Italy",
+   "lines": [
+    "Mot"
+   ]
+  },
+  "rows": [
+   [
+    "motogp",
+    "RACE",
+    "Italy",
+    "Grand Prix",
+    1811635200000,
+    1811721600000,
+    false,
+    true,
+    ""
+   ],
+   [
+    "nascar",
+    "RACE",
+    "Charlotte Motor Speedway",
+    "Coca-Cola 600",
+    1811635200000,
+    1811721600000,
+    false,
+    true,
+    ""
+   ],
+   [
+    "indycar",
+    "RACE",
+    "Indianapolis 500",
+    "Race",
+    1811685600000,
+    1811692800000,
+    false,
+    false,
+    "5d 22h"
+   ],
+   [
+    "f1",
+    "FP1",
+    "Monaco",
+    "Practice 1",
+    1812105000000,
+    1812108600000,
+    false,
+    false,
+    "10d 18h"
+   ],
+   [
+    "f1",
+    "SQ",
+    "Monaco",
+    "Sprint Qualifying",
+    1812119400000,
+    1812122040000,
+    false,
+    false,
+    "10d 22h"
+   ],
+   [
+    "imsa",
+    "RACE",
+    "Detroit",
+    "Detroit",
+    1812153600000,
+    1812240000000,
+    false,
+    true,
+    ""
+   ]
+  ],
+  "raceRows": [
+   [
+    "motogp",
+    "RACE",
+    "Italy",
+    1811635200000
+   ],
+   [
+    "nascar",
+    "RACE",
+    "Charlotte Motor Speedway",
+    1811635200000
+   ],
+   [
+    "indycar",
+    "RACE",
+    "Indianapolis 500",
+    1811685600000
+   ],
+   [
+    "imsa",
+    "RACE",
+    "Detroit",
+    1812153600000
+   ],
+   [
+    "nascar",
+    "RACE",
+    "Nashville Superspeedway",
+    1812240000000
+   ],
+   [
+    "f1",
+    "RACE",
+    "Monaco",
+    1812286800000
+   ]
+  ],
+  "count": 156
+ },
+ "2027-07-04T12:00:00Z": {
+  "{}": {
+   "text": "NASCAR Cup Iowa Speedway",
+   "lines": [
+    "NAS"
+   ]
+  },
+  "{\"raceOnly\":true}": {
+   "text": "NASCAR Cup Iowa Speedway",
+   "lines": [
+    "NAS"
+   ]
+  },
+  "{\"showCountdown\":false,\"showSeriesLabel\":false}": {
+   "text": "Iowa Speedway",
+   "lines": [
+    "NAS"
+   ]
+  },
+  "rows": [
+   [
+    "nascar",
+    "RACE",
+    "Iowa Speedway",
+    "Iowa Corn 350 Powered by Ethanol",
+    1814659200000,
+    1814745600000,
+    false,
+    true,
+    ""
+   ],
+   [
+    "f1",
+    "RACE",
+    "British",
+    "Race",
+    1814709600000,
+    1814716800000,
+    false,
+    false,
+    "2h 00m"
+   ],
+   [
+    "indycar",
+    "RACE",
+    "Mid-Ohio",
+    "Race",
+    1814720400000,
+    1814727600000,
+    false,
+    false,
+    "5h 00m"
+   ],
+   [
+    "f1",
+    "FP1",
+    "Austrian",
+    "Practice 1",
+    1815132600000,
+    1815136200000,
+    false,
+    false,
+    "4d 23h"
+   ],
+   [
+    "f1",
+    "FP2",
+    "Austrian",
+    "Practice 2",
+    1815145200000,
+    1815148800000,
+    false,
+    false,
+    "5d 03h"
+   ],
+   [
+    "f1",
+    "FP3",
+    "Austrian",
+    "Practice 3",
+    1815215400000,
+    1815219000000,
+    false,
+    false,
+    "5d 22h"
+   ]
+  ],
+  "raceRows": [
+   [
+    "nascar",
+    "RACE",
+    "Iowa Speedway",
+    1814659200000
+   ],
+   [
+    "f1",
+    "RACE",
+    "British",
+    1814709600000
+   ],
+   [
+    "indycar",
+    "RACE",
+    "Mid-Ohio",
+    1814720400000
+   ],
+   [
+    "motogp",
+    "RACE",
+    "Germany",
+    1815264000000
+   ],
+   [
+    "nascar",
+    "RACE",
+    "Sonoma Raceway",
+    1815264000000
+   ],
+   [
+    "wec",
+    "RACE",
+    "6 Hours of São Paulo",
+    1815264000000
+   ]
+  ],
+  "count": 126
+ },
+ "2027-11-28T13:30:00Z": {
+  "{}": {
+   "text": "MotoGP Valencia",
+   "lines": [
+    "Mot"
+   ]
+  },
+  "{\"raceOnly\":true}": {
+   "text": "MotoGP Valencia",
+   "lines": [
+    "Mot"
+   ]
+  },
+  "{\"showCountdown\":false,\"showSeriesLabel\":false}": {
+   "text": "Valencia",
+   "lines": [
+    "Mot"
+   ]
+  },
+  "rows": [
+   [
+    "motogp",
+    "RACE",
+    "Valencia",
+    "Grand Prix",
+    1827360000000,
+    1827446400000,
+    false,
+    true,
+    ""
+   ],
+   [
+    "supercars",
+    "RACE",
+    "Adelaide Grand Final",
+    "Race",
+    1827360000000,
+    1827446400000,
+    false,
+    true,
+    ""
+   ],
+   [
+    "f1",
+    "FP1",
+    "Qatar",
+    "Practice 1",
+    1827840600000,
+    1827844200000,
+    false,
+    false,
+    "5d 00h"
+   ],
+   [
+    "f1",
+    "SQ",
+    "Qatar",
+    "Sprint Qualifying",
+    1827855000000,
+    1827857640000,
+    false,
+    false,
+    "5d 04h"
+   ],
+   [
+    "f1",
+    "SPR",
+    "Qatar",
+    "Sprint",
+    1827928800000,
+    1827932400000,
+    false,
+    false,
+    "6d 00h"
+   ],
+   [
+    "f1",
+    "QUALI",
+    "Qatar",
+    "Qualifying",
+    1827943200000,
+    1827946800000,
+    false,
+    false,
+    "6d 04h"
+   ]
+  ],
+  "raceRows": [
+   [
+    "motogp",
+    "RACE",
+    "Valencia",
+    1827360000000
+   ],
+   [
+    "supercars",
+    "RACE",
+    "Adelaide Grand Final",
+    1827360000000
+   ],
+   [
+    "f1",
+    "RACE",
+    "Qatar",
+    1828022400000
+   ],
+   [
+    "f1",
+    "RACE",
+    "Abu Dhabi",
+    1828616400000
+   ]
+  ],
+  "count": 12
+ },
+ "2028-01-02T00:00:00Z": {
+  "{}": {
+   "text": "no races",
+   "lines": []
+  },
+  "{\"raceOnly\":true}": {
+   "text": "no races",
+   "lines": []
+  },
+  "{\"showCountdown\":false,\"showSeriesLabel\":false}": {
+   "text": "no races",
+   "lines": []
+  },
+  "rows": [],
+  "raceRows": [],
+  "count": 0
+ }
+}
