@@ -121,69 +121,8 @@ var Motorsport = (function () {
     for (i = m.sessions.length - 1; i >= 0; i--) if (m.sessions[i].code === "RACE") return m.sessions[i];
     return m.sessions[m.sessions.length - 1];
   }
-  function current(m, now) {
-    var i;
-    for (i = 0; i < m.sessions.length; i++) if (m.sessions[i].endOrDefault() > now) return m.sessions[i];
-    return null;
-  }
   function shortName(m) {
     return m.name.length > 3 && m.name.slice(-3) === " GP" ? m.name.slice(0, -3) : m.name;
-  }
-
-  function pulseRows(all, series, now) {
-    var out = [], i, k;
-    for (i = 0; i < series.length; i++) {
-      var id = series[i], left = upcoming(all[id] || [], now);
-      if (!left.length) continue;
-      var meet = left[0], s = current(meet, now), r = race(meet), name = shortName(meet);
-      var xs = !s || s === r ? [r] : [s, r];
-      for (k = 0; k < xs.length; k++) {
-        var x = xs[k];
-        if (!x || x.endOrDefault() <= now || out.length >= 10) continue;
-        out.push({ series: label(id), code: x.code, name: name, start: x.start / 1000, end: x.endOrDefault() / 1000, day: !!x.dateOnly });
-      }
-    }
-    return out;
-  }
-
-  function Next(series, meeting, session) {
-    this.series = series;
-    this.meeting = meeting;
-    this.session = session;
-  }
-
-  function soonestMap(all, now) {
-    var best = null, id;
-    for (id in all) if (Object.prototype.hasOwnProperty.call(all, id)) {
-      var list = all[id], m = next(list, now), s = m ? current(m, now) : null;
-      if (!s || s.dateOnly) continue;
-      var n = new Next(id, m, s);
-      if (!best) best = n;
-      else if (s.live(now) !== best.session.live(now)) { if (s.live(now)) best = n; }
-      else if (s.start < best.session.start) best = n;
-    }
-    return best;
-  }
-  function soonest(a, b, c) {
-    if (arguments.length >= 3) {
-      var m = {};
-      m[F1] = a;
-      m[MOTOGP] = b;
-      return soonestMap(m, c);
-    }
-    return soonestMap(a, b);
-  }
-
-  function clock(ms) {
-    var sec = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(sec / 86400), h = Math.floor(sec / 3600) % 24, mi = Math.floor(sec / 60) % 60, s = sec % 60;
-    var hms = pad(h) + ":" + pad(mi) + ":" + pad(s);
-    return d > 0 ? d + "d " + hms : hms;
-  }
-  function clockShort(ms) {
-    var sec = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(sec / 86400), h = Math.floor(sec / 3600) % 24, mi = Math.floor(sec / 60) % 60;
-    if (d > 0) return d + "d " + pad(h) + "h";
-    if (h > 0) return pad(h) + "h " + pad(mi) + "m";
-    return pad(mi) + "m " + pad(sec % 60) + "s";
   }
 
   function nextStart(list, now) {
@@ -194,54 +133,10 @@ var Motorsport = (function () {
     return Number.POSITIVE_INFINITY;
   }
 
-  function defaultZone() {
-    try {
-      if (typeof Intl !== "undefined" && Intl.DateTimeFormat) {
-        var id = Intl.DateTimeFormat().resolvedOptions().timeZone;
-        if (id) return id;
-      }
-    } catch (e) {}
-    return "";
-  }
-  function zone(id) {
-    if (!id) return defaultZone();
-    try {
-      if (typeof Intl !== "undefined" && Intl.DateTimeFormat) {
-        new Intl.DateTimeFormat("en-US", { timeZone: id }).format(new Date());
-        return id;
-      }
-    } catch (e) { return defaultZone(); }
-    return defaultZone();
-  }
-  function zoneLabel(tz) {
-    var id = tz || defaultZone() || "";
-    var s = id.lastIndexOf("/");
-    return (s >= 0 ? id.slice(s + 1) : id).replace(/_/g, " ").toLowerCase();
-  }
-
   function dateParts(d, utcMode) {
     return utcMode
       ? { w: DAYS[d.getUTCDay()], day: d.getUTCDate(), mon: MONTHS[d.getUTCMonth()], h: pad(d.getUTCHours()), m: pad(d.getUTCMinutes()) }
       : { w: DAYS[d.getDay()], day: d.getDate(), mon: MONTHS[d.getMonth()], h: pad(d.getHours()), m: pad(d.getMinutes()) };
-  }
-  function zoneParts(ms, tz) {
-    if (!tz) return dateParts(new Date(ms), false);
-    try {
-      if (typeof Intl !== "undefined" && Intl.DateTimeFormat && Intl.DateTimeFormat.prototype.formatToParts) {
-        var fmt = new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });
-        var p = {}, parts = fmt.formatToParts(new Date(ms)), i;
-        for (i = 0; i < parts.length; i++) p[parts[i].type] = parts[i].value;
-        var hh = p.hour === "24" ? "00" : p.hour;
-        if (hh && hh.length === 1) hh = "0" + hh;
-        var mm = p.minute && p.minute.length === 1 ? "0" + p.minute : p.minute;
-        return { w: String(p.weekday || "").replace(".", "").toLowerCase(), day: +p.day, mon: String(p.month || "").replace(".", "").toLowerCase(), h: hh, m: mm };
-      }
-    } catch (e) {}
-    return dateParts(new Date(ms), false);
-  }
-  function when(t, tz) {
-    var p = zoneParts(t, tz);
-    return p.w + " " + p.day + " " + p.mon + " " + p.h + ":" + p.m;
   }
   function day(t) {
     var p = dateParts(new Date(t), true);
@@ -414,30 +309,6 @@ var Motorsport = (function () {
     return p.then(function (v) { return v; }, function () { return null; });
   }
 
-  // webOS and Tizen package the app as file://; their Fetch API refuses that scheme
-  // ("URL scheme file is not supported"). XMLHttpRequest reads local files (status 0 or 200).
-  function getText(url) {
-    return new Promise(function (resolve, reject) {
-      var Xhr = typeof XMLHttpRequest !== "undefined" ? XMLHttpRequest : null;
-      if (!Xhr) { reject(new Error("no XMLHttpRequest")); return; }
-      var x = new Xhr(), done = false;
-      function finish() {
-        if (done || x.readyState && x.readyState !== 4) return;
-        done = true;
-        if (x.status === 200 || x.status === 0) {
-          if (x.responseText == null || x.responseText === "") { reject(new Error("HTTP " + x.status)); return; }
-          resolve(x.responseText);
-          return;
-        }
-        reject(new Error("HTTP " + x.status));
-      }
-      x.onreadystatechange = function () { if (x.readyState === 4) finish(); };
-      x.onload = finish;
-      x.onerror = function () { if (!done) { done = true; reject(new Error("network")); } };
-      try { x.open("GET", url, true); x.send(); } catch (e) { reject(e); }
-    });
-  }
-
   function refreshIfStale(io) {
     var now = io.now != null ? io.now : Date.now();
     var series = io.series || [F1, MOTOGP];
@@ -549,27 +420,37 @@ var Motorsport = (function () {
   }
 
   // id -> meetings, from the cache when it has data, else from the bundled calendar.
+  // Panel hands over a new cache object on each write and never edits one in place,
+  // so the last answer stays good while asset, cache and series are the same.
+  var allMemo = null;
   function allMeetings(asset, cache, series) {
+    var key = series.join(",");
+    if (allMemo && allMemo.asset === asset && allMemo.cache === cache && allMemo.key === key) return allMemo.all;
     var all = {}, i;
     for (i = 0; i < series.length; i++) all[series[i]] = meetingsFrom(asset, cache ? cache[series[i]] : null, series[i]);
+    allMemo = { asset: asset, cache: cache, key: key, all: all };
     return all;
   }
 
-  // Every session still to come across the chosen series: live ones first, then soonest first.
-  function rows(all, series, now, limit, raceOnly) {
-    var out = [], i, k, n;
+  // The full sorted row list, and the first time after now when it can change
+  // (a session starts or ends, or a weekend ends).
+  function computeRows(all, series, now, raceOnly) {
+    var out = [], change = Infinity, i, k, n;
     for (i = 0; i < series.length; i++) {
       var id = series[i], list = all[id] || [];
       for (k = 0; k < list.length; k++) {
-        var m = list[k], r = race(m);
-        if (m.lastEnd() <= now) continue;
+        var m = list[k], r = race(m), last = m.lastEnd();
+        if (last <= now) continue;
+        if (last < change) change = last;
         for (n = 0; n < m.sessions.length; n++) {
-          var s = m.sessions[n];
-          if (s.endOrDefault() <= now) continue;
+          var s = m.sessions[n], end = s.endOrDefault();
+          if (end <= now) continue;
+          if (end < change) change = end;
+          if (s.start > now && s.start < change) change = s.start;
           if (raceOnly && s !== r) continue;
           out.push({
             series: id, label: label(id), event: shortName(m), code: s.code, name: s.name || s.code,
-            start: s.start, end: s.endOrDefault(), live: !s.dateOnly && s.live(now), dateOnly: !!s.dateOnly
+            start: s.start, end: end, live: !s.dateOnly && s.live(now), dateOnly: !!s.dateOnly
           });
         }
       }
@@ -578,7 +459,20 @@ var Motorsport = (function () {
       if (a.live !== b.live) return a.live ? -1 : 1;
       return a.start - b.start;
     });
-    return limit > 0 ? out.slice(0, limit) : out;
+    return { rows: out, from: now, until: change };
+  }
+
+  // Every session still to come across the chosen series: live ones first, then soonest first.
+  // The answer only changes at a session edge, so it is kept until the next edge.
+  var rowMemo = [null, null];
+  function rows(all, series, now, limit, raceOnly) {
+    var slot = raceOnly ? 1 : 0, key = series.join(","), c = rowMemo[slot];
+    if (!(c && c.all === all && c.key === key && now >= c.from && now < c.until)) {
+      c = computeRows(all, series, now, !!raceOnly);
+      c.all = all; c.key = key;
+      rowMemo[slot] = c;
+    }
+    return limit > 0 ? c.rows.slice(0, limit) : c.rows.slice();
   }
 
   // Local day and time of a session. h12 follows the system clock style.
@@ -621,9 +515,9 @@ var Motorsport = (function () {
     YEAR: YEAR, SERIES: SERIES, F1: F1, MOTOGP: MOTOGP, DEFAULT_LENGTH_MS: DEFAULT_LENGTH_MS,
     MAX_AGE_MS: MAX_AGE_MS, WEEKEND_AGE_MS: WEEKEND_AGE_MS,
     label: label, known: known, utc: utc, iso: iso, parse: parse, next: next, upcoming: upcoming,
-    race: race, current: current, shortName: shortName, pulseRows: pulseRows, soonest: soonest,
-    clock: clock, clockShort: clockShort, nextStart: nextStart, zone: zone, zoneLabel: zoneLabel, when: when, day: day,
-    meetingsFrom: meetingsFrom, getText: getText, mgpCode: mgpCode, mgpName: mgpName, parseMotoGp: parseMotoGp,
+    race: race, shortName: shortName,
+    nextStart: nextStart, day: day,
+    meetingsFrom: meetingsFrom, mgpCode: mgpCode, mgpName: mgpName, parseMotoGp: parseMotoGp,
     parseNascar: parseNascar, parseWecPage: parseWecPage, wecName: wecName,
     parseF1Page: parseF1Page, f1Code: f1Code, refreshIfStale: refreshIfStale,
     enabledSeries: enabledSeries, countdown: countdown, allMeetings: allMeetings, rows: rows,
